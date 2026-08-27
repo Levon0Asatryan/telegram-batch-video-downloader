@@ -1,0 +1,33 @@
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS noise
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# Node (only if tooling is ever added)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Local scratch
+*.log
+tmp/
+scratch/
+*.local.js
+
+# Never commit downloaded media
+*.mp4
+*.webm
+*.mov
+*.mkv

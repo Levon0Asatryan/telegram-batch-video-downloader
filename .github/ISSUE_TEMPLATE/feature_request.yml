@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Out of scope, deliberately: bypassing Telegram restrictions or rate limits, anything that sends data to a third-party service, and media types other than video.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Describe the workflow that is awkward today, not just the control you want added.
+      placeholder: "I archive one channel every month and re-download files I already have, because…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered

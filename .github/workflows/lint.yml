@@ -1,0 +1,46 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Syntax and metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Syntax check
+        run: node --check telegram-batch-video-downloader.user.js
+
+      - name: Validate userscript metadata block
+        run: |
+          FILE=telegram-batch-video-downloader.user.js
+
+          for key in @name @namespace @version @description @match @grant; do
+            grep -q "^// $key" "$FILE" || { echo "::error::missing $key in metadata block"; exit 1; }
+          done
+
+          META_VERSION=$(grep -m1 '^// @version' "$FILE" | awk '{print $3}')
+          CONST_VERSION=$(grep -m1 'const VERSION = ' "$FILE" | sed -E 's/.*"([^"]+)".*/\1/')
+
+          echo "metadata @version: $META_VERSION"
+          echo "VERSION constant:  $CONST_VERSION"
+
+          if [ "$META_VERSION" != "$CONST_VERSION" ]; then
+            echo "::error::@version ($META_VERSION) does not match the VERSION constant ($CONST_VERSION)"
+            exit 1
+          fi
+
+          grep -q "^// @version $META_VERSION" CHANGELOG.md 2>/dev/null || true
+          grep -q "\[$META_VERSION\]" CHANGELOG.md || {
+            echo "::error::CHANGELOG.md has no entry for [$META_VERSION]"; exit 1; }
+
+          echo "metadata block OK"

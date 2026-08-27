@@ -1,0 +1,83 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check [docs/TROUBLESHOOTING.md](../blob/main/docs/TROUBLESHOOTING.md) first — most reports are the wrong Telegram client (`/a/` instead of `/k/`), a page that needs a hard refresh, or media that is deliberately rejected because Telegram classifies it as a GIF or round video message rather than a video.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight
+      options:
+        - label: I am using Telegram Web K (`https://web.telegram.org/k/`)
+          required: true
+        - label: I hard-refreshed the page after installing or updating the script
+          required: true
+        - label: Only one copy of the script is enabled in my userscript manager
+          required: true
+        - label: I read the troubleshooting guide
+          required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Script version
+      placeholder: "0.8.0"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: "Chrome 141 on macOS 15.2"
+    validations:
+      required: true
+
+  - type: input
+    id: manager
+    attributes:
+      label: Userscript manager and version
+      placeholder: "Tampermonkey 5.3.3"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what actually happened.
+      placeholder: |
+        Chat type: public channel
+        Range: 2026-03-01 to 2026-03-31
+        Tags: #report (Match ANY)
+        Destination: chosen folder
+
+        Expected: the 12 videos tagged #report to be saved.
+        Actual: 3 saved, then "Telegram returned 4.1 MB, expected 58.7 MB".
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Click **Copy diagnostics** in the status panel and paste the whole output. It contains no message text, captions, or credentials.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Any errors from DevTools → Console. Leave blank if none.
+      render: text
+
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach the video itself.** If a specific message is involved, the message id from the log lines is enough.
